@@ -8,6 +8,7 @@ Will plan to match the following client/studios:
 
 Right now I'm really just setting things up and adding documentation since there isn't really a suitable way to compare objs
 
+Also if someone could lead me to version of G3D 8.0 **not** from the 2016E leak that'd be nice
 ## Build
 - Open SLN in Visual Studio 2012
 - Compile
