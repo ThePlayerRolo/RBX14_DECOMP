@@ -12,3 +12,12 @@ Also if someone could lead me to version of G3D 8.0 **not** from the 2016E leak 
 ## Build
 - Open SLN in Visual Studio 2012
 - Compile
+
+
+## TODO
+- Find and Add G3D 8.0
+- Add QT Version 4.8.5 Opensource to the project
+- Add Boost
+- Decompile Log.dll
+- TBB.dll
+- Find an earlier version of sgCore SDK
