@@ -26,7 +26,7 @@
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v110</PlatformToolset>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
@@ -39,7 +39,10 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
-  <PropertyGroup />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(ProjectDir)\bin\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)\obj\$(Configuration)\</IntDir>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <PrecompiledHeader>
@@ -64,7 +67,7 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
-      <AdditionalIncludeDirectories>$(SolutionDir)\Client\App\lua-5.1.4\lua-5.1.4\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(BOOST_1_55_0_DIR);$(SolutionDir)\Client\Log\include;$(ProjectDir)\include;$(ProjectDir)\lua-5.1.4\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -74,155 +77,160 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <Text Include="SYMBOLS_NOT_LINKED.txt" />
     <Text Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lapi.c">
+    <ClCompile Include="lua-5.1.4\src\lapi.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lauxlib.c">
+    <ClCompile Include="lua-5.1.4\src\lauxlib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lbaselib.c">
+    <ClCompile Include="lua-5.1.4\src\lbaselib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lcode.c">
+    <ClCompile Include="lua-5.1.4\src\lcode.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ldblib.c">
+    <ClCompile Include="lua-5.1.4\src\ldblib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ldebug.c">
+    <ClCompile Include="lua-5.1.4\src\ldebug.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ldo.c">
+    <ClCompile Include="lua-5.1.4\src\ldo.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ldump.c">
+    <ClCompile Include="lua-5.1.4\src\ldump.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lfunc.c">
+    <ClCompile Include="lua-5.1.4\src\lfunc.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lgc.c">
+    <ClCompile Include="lua-5.1.4\src\lgc.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\linit.c">
+    <ClCompile Include="lua-5.1.4\src\linit.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\liolib.c">
+    <ClCompile Include="lua-5.1.4\src\liolib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\llex.c">
+    <ClCompile Include="lua-5.1.4\src\llex.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lmathlib.c">
+    <ClCompile Include="lua-5.1.4\src\lmathlib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lmem.c">
+    <ClCompile Include="lua-5.1.4\src\lmem.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\loadlib.c">
+    <ClCompile Include="lua-5.1.4\src\loadlib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lobject.c">
+    <ClCompile Include="lua-5.1.4\src\lobject.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lopcodes.c">
+    <ClCompile Include="lua-5.1.4\src\lopcodes.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\loslib.c">
+    <ClCompile Include="lua-5.1.4\src\loslib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lparser.c">
+    <ClCompile Include="lua-5.1.4\src\lparser.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lstate.c">
+    <ClCompile Include="lua-5.1.4\src\lstate.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lstring.c">
+    <ClCompile Include="lua-5.1.4\src\lstring.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lstrlib.c">
+    <ClCompile Include="lua-5.1.4\src\lstrlib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ltable.c">
+    <ClCompile Include="lua-5.1.4\src\ltable.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ltablib.c">
+    <ClCompile Include="lua-5.1.4\src\ltablib.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\ltm.c">
+    <ClCompile Include="lua-5.1.4\src\ltm.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lundump.c">
+    <ClCompile Include="lua-5.1.4\src\lundump.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lvm.c">
+    <ClCompile Include="lua-5.1.4\src\lvm.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\lzio.c">
+    <ClCompile Include="lua-5.1.4\src\lzio.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
-    <ClCompile Include="lua-5.1.4\lua-5.1.4\src\print.c">
+    <ClCompile Include="lua-5.1.4\src\print.c">
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</SDLCheck>
       <SDLCheck Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</SDLCheck>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\etc\lua.hpp" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lapi.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lauxlib.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lcode.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\ldebug.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\ldo.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lfunc.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lgc.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\llex.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\llimits.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lmem.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lobject.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lopcodes.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lparser.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lstate.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lstring.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\ltable.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\ltm.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lua.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\luaconf.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lualib.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lundump.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lvm.h" />
-    <ClInclude Include="lua-5.1.4\lua-5.1.4\src\lzio.h" />
+    <ClInclude Include="include\Reflection\Descriptor.h" />
+    <ClInclude Include="include\Util\BrickColor.h" />
+    <ClInclude Include="include\Util\Name.h" />
+    <ClInclude Include="include\Util\RbxCrash.h" />
+    <ClInclude Include="lua-5.1.4\etc\lua.hpp" />
+    <ClInclude Include="lua-5.1.4\src\lapi.h" />
+    <ClInclude Include="lua-5.1.4\src\lauxlib.h" />
+    <ClInclude Include="lua-5.1.4\src\lcode.h" />
+    <ClInclude Include="lua-5.1.4\src\ldebug.h" />
+    <ClInclude Include="lua-5.1.4\src\ldo.h" />
+    <ClInclude Include="lua-5.1.4\src\lfunc.h" />
+    <ClInclude Include="lua-5.1.4\src\lgc.h" />
+    <ClInclude Include="lua-5.1.4\src\llex.h" />
+    <ClInclude Include="lua-5.1.4\src\llimits.h" />
+    <ClInclude Include="lua-5.1.4\src\lmem.h" />
+    <ClInclude Include="lua-5.1.4\src\lobject.h" />
+    <ClInclude Include="lua-5.1.4\src\lopcodes.h" />
+    <ClInclude Include="lua-5.1.4\src\lparser.h" />
+    <ClInclude Include="lua-5.1.4\src\lstate.h" />
+    <ClInclude Include="lua-5.1.4\src\lstring.h" />
+    <ClInclude Include="lua-5.1.4\src\ltable.h" />
+    <ClInclude Include="lua-5.1.4\src\ltm.h" />
+    <ClInclude Include="lua-5.1.4\src\lua.h" />
+    <ClInclude Include="lua-5.1.4\src\luaconf.h" />
+    <ClInclude Include="lua-5.1.4\src\lualib.h" />
+    <ClInclude Include="lua-5.1.4\src\lundump.h" />
+    <ClInclude Include="lua-5.1.4\src\lvm.h" />
+    <ClInclude Include="lua-5.1.4\src\lzio.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
