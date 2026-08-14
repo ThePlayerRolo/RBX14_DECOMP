@@ -20,8 +20,8 @@ namespace RBX {
 				// ....
 			};
 
-			BrickMap(); // 
-			~BrickMap(); // 
+			BrickMap();
+			~BrickMap();
 
 		public:
 			/* 0x00 */ std::vector<Number> _0;

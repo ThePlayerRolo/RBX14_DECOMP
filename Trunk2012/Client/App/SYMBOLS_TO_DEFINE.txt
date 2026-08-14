@@ -1,0 +1,21 @@
+File for figuring out which functions and objects have been defined in headers but not decompiled
+Addresses are from Studio
+
+BrickColor.cpp:
+BrickColor::BrickMap::BrickMap() - 0x886890
+BrickColor::BrickMap::~BrickMap() - 0x888580
+
+
+RbxCrash.cpp:
+_debugHook_func _debugHook - 0124a900
+
+void RBXCRASH(const char*); //0064f670
+void RBXCRASH(); //0064fa20
+FLog::Asserts - 0124a8c6
+void ReleaseAssert(int, const char* msg);
+
+Name.cpp:
+Name::Name(const NameValue &); - 0076ab30
+static const Name& Name::getNullName(); - 0076b120
+void Name::setOrderIndex(); - 0076b420
+static const Name& declare(const NameValue &); 

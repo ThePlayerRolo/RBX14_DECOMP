@@ -16,12 +16,12 @@
     <Filter Include="include\Debug">
       <UniqueIdentifier>{c4e82ee3-6fac-49e2-ba33-104d98c1efc3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Reflection">
+      <UniqueIdentifier>{35f2e93e-931b-4c06-9632-f6c38733e775}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
-    <Text Include="SYMBOLS_NOT_LINKED.txt">
-      <Filter>lua-5.1.4</Filter>
-    </Text>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="lua-5.1.4\src\lapi.c">
@@ -195,8 +195,13 @@
       <Filter>include\Reflection</Filter>
     </ClInclude>
     <ClInclude Include="include\Util\RbxCrash.h">
-      <Filter>include\Debug</Filter>
+      <Filter>include\Util</Filter>
     </ClInclude>
-    <ClInclude Include="include\Util\Name.h" />
+    <ClInclude Include="include\Util\Name.h">
+      <Filter>include\Util</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SYMBOLS_TO_DEFINE.txt" />
   </ItemGroup>
 </Project>
