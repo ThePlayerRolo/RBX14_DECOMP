@@ -2,7 +2,7 @@
 
 #include <boost/noncopyable.hpp>
 #include "Util/Name.h"
-#include "Debug\RbxCrash.h"
+#include "Util\RbxCrash.h"
 
 namespace RBX {
 
